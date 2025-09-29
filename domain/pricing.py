@@ -47,6 +47,18 @@ class BulkItemDiscount(PricingStrategy):
         return round(max(total, 0.0), 2)
 
 
+
+class ThresholdSubtotalDiscount(PricingStrategy):
+    """Apply a fixed discount if subtotal exceeds a threshold."""
+    def __init__(self, threshold: float, discount: float) -> None:
+        self.threshold = threshold
+        self.discount = discount
+
+    def apply(self, subtotal: float, items: list[LineItem]) -> float:
+        if subtotal >= self.threshold:
+            return round(max(subtotal - self.discount, 0.0), 2)
+        return round(subtotal, 2)
+
 class CompositeStrategy(PricingStrategy):
     """Compose multiple strategies; apply in order."""
     def __init__(self, strategies: list[PricingStrategy]) -> None:
